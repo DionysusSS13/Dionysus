@@ -9,6 +9,8 @@
 
 # Ignore compiled linux libs in the root folder, e.g. librust_g.so
 /*.so
+# Except rustg cause linux users require that to launch the server and we actually kinda care about not making them not suffer through the inconvenience of compiling the dll from scratch.
+!/librust_g.so
 
 #Ignore compiled files and other files generated during compilation.
 *.mdme

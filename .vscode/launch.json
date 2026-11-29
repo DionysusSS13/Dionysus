@@ -2,12 +2,26 @@
 	"version": "0.2.0",
 	"configurations": [
 		{
-			"type": "byond",
+			"type": "auxtools",
 			"request": "launch",
-			"name": "Launch DreamDaemon",
+			"name": "Debug in DreamDaemon",
 			"preLaunchTask": "Build All",
-			"dmb": "${workspaceFolder}/${command:CurrentDMB}",
-			"dreamDaemon": true
+			"dmb": "${workspaceFolder}/dionysus.dmb",
+			"dme": "${workspaceFolder}/dionysus.dme",
+			"server": "dreamdaemon",
+			"defines": ["CBT"],
+			"hotReload": true,
+			"linux": {
+				"byondPath": "${workspaceFolder}/tools/byond_install/byond"
+			}
+		},
+		{
+			"type": "auxtools",
+			"request": "attach",
+			"name": "Attach to Running World",
+			"dme": "${workspaceFolder}/dionysus.dme",
+			"defines": ["CBT"],
+			"hotReload": true
 		},
 		{
 			"type": "opendream",
