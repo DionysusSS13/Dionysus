@@ -111,11 +111,15 @@ export const DreamMaker = async (dmeFile, options = {}) => {
   testOutputFile(`${dmeBaseName}.rsc`);
   const runWithWarningChecks = async (dmeFile, args) => {
     if (process.platform === "linux") {
-      Juke.logger.info("Inserting LD_LIBRARY_PATH and BYOND_SYSTEM.");
-      const ldLibrary = BYOND_PATH_LINUX + "/bin";
-      const byondSystem = BYOND_PATH_LINUX;
-      process.env.LD_LIBRARY_PATH = ldLibrary;
-      process.env.BYOND_SYSTEM = byondSystem;
+      if (!process.env.BYOND_SYSTEM) {
+        Juke.logger.info("Inserting LD_LIBRARY_PATH and BYOND_SYSTEM.");
+        const ldLibrary = BYOND_PATH_LINUX + "/bin";
+        const byondSystem = BYOND_PATH_LINUX;
+        process.env.LD_LIBRARY_PATH = ldLibrary;
+        process.env.BYOND_SYSTEM = byondSystem;
+      } else {
+        Juke.logger.info("BYOND_SYSTEM already present.");
+      }
     }
     const execReturn = await Juke.exec(dmeFile, args);
     if (
