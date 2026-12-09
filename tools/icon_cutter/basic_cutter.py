@@ -39,7 +39,6 @@ class DmiEntry:
             for direction in range(self.dirs):
                 add_entry()
                 if self.dirs == 2: # Dupe the sprite if we're not spriting all four directions for this entry
-                    print("duplicated")
                     add_entry()
 
 def make_dmi(file, dmi_icons: list[DmiEntry], icon_size, silent = False):
