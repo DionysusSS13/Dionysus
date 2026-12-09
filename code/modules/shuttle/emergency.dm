@@ -262,7 +262,6 @@
 
 /obj/docking_port/mobile/emergency/Initialize(mapload)
 	. = ..()
-	/// XXX: no shit bro
 	spawn(0)
 		register()
 
