@@ -75,7 +75,7 @@ version = 4.0
             current_index += 1
 
         dmi_str += "\nstate = \"" + entry.name + "\""
-        dmi_str += "\n	dirs = " + str(entry.dirs)
+        dmi_str += "\n	dirs = " + str(4 if entry.dirs == 2 else entry.dirs)
         dmi_str += "\n	frames = " + str(entry.frames)
         if entry.dont_loop:
             dmi_str += "\n	loop = 1"
