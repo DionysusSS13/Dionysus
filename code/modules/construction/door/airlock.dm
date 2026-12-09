@@ -61,49 +61,55 @@
 		return ATTACK_CHAIN_SUCCESS
 	return ..()
 
+/obj/machinery/airlock/proc/handle_rods(obj/item/stack/rods/rods, mob/user)
+	if(cover_state != AIRLOCK_COVER_NONE)
+		return
+	if(rods.get_amount() < 2)
+		balloon_alert(user, "not enough!")
+		return
+	var/obj/item/weldingtool/welder = locate() in user.held_items
+	welder ||= locate() in user.loc
+	if(!welder)
+		balloon_alert(user, "what welder?")
+		return
+	if(!welder.use_tool(src, user, 2 SECONDS, 2, 50))
+		balloon_alert(user, "failed!")
+		return
+	if(!rods.use(2))
+		balloon_alert(user, "failed!")
+		return
+	cover_state = AIRLOCK_COVER_CAGED
+	update_appearance(UPDATE_OVERLAYS)
+
+/obj/machinery/airlock/proc/handle_steel_stack(obj/item/stack/sheet/steel/steel, mob/user)
+	if(cover_state != AIRLOCK_COVER_CAGED)
+		return
+	if(steel.get_amount() < 2)
+		balloon_alert(user, "not enough!")
+		return
+	var/obj/item/crowbar/prybar = locate() in user.held_items
+	prybar ||= locate() in user.loc
+	if(!prybar)
+		balloon_alert(user, "what prybar?")
+		return
+	if(!prybar.use_tool(src, user, 2 SECONDS, 2, 50))
+		balloon_alert(user, "failed!")
+		return
+	if(!steel.use(2))
+		balloon_alert(user, "failed!")
+		return
+	cover_state = AIRLOCK_COVER_SEALED
+	update_appearance(UPDATE_OVERLAYS)
+
 /obj/machinery/airlock/attackby(obj/item/weapon, mob/user, params)
 	if(!cover_open)
 		return ..()
 	if(istype(weapon, /obj/item/stack/rods))
-		if(cover_state == AIRLOCK_COVER_NONE)
-			var/obj/item/stack/rods/rods = weapon
-			if(rods.get_amount() < 2)
-				balloon_alert(user, "not enough!")
-				return ATTACK_CHAIN_SUCCESS
-			var/obj/item/weldingtool/welder = locate() in user.held_items
-			welder ||= locate() in user.loc
-			if(!welder)
-				balloon_alert(user, "what welder?")
-				return ATTACK_CHAIN_SUCCESS
-			if(!welder.use_tool(src, user, 2 SECONDS, 2, 50))
-				balloon_alert(user, "failed!")
-				return ATTACK_CHAIN_SUCCESS
-			if(!rods.use(2))
-				balloon_alert(user, "failed!")
-				return ATTACK_CHAIN_SUCCESS
-			cover_state = AIRLOCK_COVER_CAGED
-			update_appearance(UPDATE_OVERLAYS)
-			return ATTACK_CHAIN_SUCCESS
+		handle_rods(weapon, user)
+		return ATTACK_CHAIN_SUCCESS
 	if(istype(weapon, /obj/item/stack/sheet/steel))
-		var/obj/item/stack/sheet/steel/steel = weapon
-		if(cover_state == AIRLOCK_COVER_CAGED)
-			if(steel.get_amount() < 2)
-				balloon_alert(user, "not enough!")
-				return ATTACK_CHAIN_SUCCESS
-			var/obj/item/crowbar/prybar = locate() in user.held_items
-			prybar ||= locate() in user.loc
-			if(!prybar)
-				balloon_alert(user, "what prybar?")
-				return ATTACK_CHAIN_SUCCESS
-			if(!prybar.use_tool(src, user, 2 SECONDS, 2, 50))
-				balloon_alert(user, "failed!")
-				return ATTACK_CHAIN_SUCCESS
-			if(!steel.use(2))
-				balloon_alert(user, "failed!")
-				return ATTACK_CHAIN_SUCCESS
-			cover_state = AIRLOCK_COVER_SEALED
-			update_appearance(UPDATE_OVERLAYS)
-			return ATTACK_CHAIN_SUCCESS
+		handle_steel_stack(weapon, user)
+		return ATTACK_CHAIN_SUCCESS
 	return ..()
 
 /obj/machinery/airlock/welder_act(mob/living/user, obj/item/tool)
@@ -113,12 +119,14 @@
 			return ATTACK_CHAIN_SUCCESS
 		cover_state = AIRLOCK_COVER_WELDED
 		return ATTACK_CHAIN_SUCCESS
+
 	if(cover_state == AIRLOCK_COVER_WELDED)
 		if(!tool.use_tool(src, user, 5 SECONDS, 2, 50))
 			balloon_alert(user, "failed!")
 			return ATTACK_CHAIN_SUCCESS
 		cover_state = AIRLOCK_COVER_SEALED
 		return ATTACK_CHAIN_SUCCESS
+
 	if(cover_state == AIRLOCK_COVER_NONE && cover_open)
 		if(!tool.use_tool(src, user, 5 SECONDS, 5, 50))
 			balloon_alert(user, "failed!")
