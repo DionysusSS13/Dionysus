@@ -2880,7 +2880,6 @@
 #include "code\modules\construction\door\airlock.dm"
 #include "code\modules\construction\door\airlock_wires.dm"
 #include "code\modules\construction\door\door_frame.dm"
-#include "code\modules\construction\door\mappables.dm"
 #include "code\modules\construction\wall\mappables.dm"
 #include "code\modules\construction\wall\trim_kit.dm"
 #include "code\modules\construction\wall\wall_actual.dm"
