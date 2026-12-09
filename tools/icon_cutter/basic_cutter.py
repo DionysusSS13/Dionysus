@@ -39,6 +39,7 @@ class DmiEntry:
             for direction in range(self.dirs):
                 add_entry()
                 if self.dirs == 2: # Dupe the sprite if we're not spriting all four directions for this entry
+                    print("duplicated")
                     add_entry()
 
 def make_dmi(file, dmi_icons: list[DmiEntry], icon_size, silent = False):
@@ -75,7 +76,7 @@ version = 4.0
             current_index += 1
 
         dmi_str += "\nstate = \"" + entry.name + "\""
-        dmi_str += "\n	dirs = " + str(entry.dirs)
+        dmi_str += "\n	dirs = " + str(4 if entry.dirs == 2 else entry.dirs)
         dmi_str += "\n	frames = " + str(entry.frames)
         if entry.dont_loop:
             dmi_str += "\n	loop = 1"
