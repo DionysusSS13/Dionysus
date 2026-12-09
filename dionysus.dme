@@ -10,7 +10,6 @@
 
 // BEGIN_PREFERENCES
 #define DEBUG
-//#define UNIT_TESTS
 // END_PREFERENCES
 
 #if !defined(SPACEMAN_DMM) && defined(OPENDREAM)
@@ -2875,13 +2874,13 @@
 #include "code\modules\computer4\peripherals\card_reader.dm"
 #include "code\modules\computer4\peripherals\network_card.dm"
 #include "code\modules\computer4\peripherals\printer.dm"
-#include "code\modules\construction\door\airlock.dm"
-#include "code\modules\construction\door\door_frame.dm"
-#include "code\modules\construction\door\mappables.dm"
-#include "code\modules\construction\door\panel_kit.dm"
 #include "code\modules\construction\girder.dm"
 #include "code\modules\construction\grille.dm"
 #include "code\modules\construction\wall_mounted.dm"
+#include "code\modules\construction\door\airlock.dm"
+#include "code\modules\construction\door\airlock_wires.dm"
+#include "code\modules\construction\door\door_frame.dm"
+#include "code\modules\construction\door\mappables.dm"
 #include "code\modules\construction\wall\mappables.dm"
 #include "code\modules\construction\wall\trim_kit.dm"
 #include "code\modules\construction\wall\wall_actual.dm"

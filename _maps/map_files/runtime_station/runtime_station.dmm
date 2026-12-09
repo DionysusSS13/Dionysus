@@ -50,7 +50,7 @@
 	height = 0;
 	dir = 8
 	},
-/obj/machinery/door/airlock/shuttle{
+/area/ruin/powered/shuttle{
 	dir = 4
 	},
 /turf/open/floor/iron,

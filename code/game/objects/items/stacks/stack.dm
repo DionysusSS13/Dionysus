@@ -50,7 +50,7 @@
 	/// list that tells you how much is in a single unit.
 	var/list/mats_per_unit
 	/// Datum material type that this stack is made of
-	var/material_type
+	var/datum/material/material_type
 
 	var/datum/robot_energy_storage/source
 	var/cost = 1 // How much energy from storage it costs

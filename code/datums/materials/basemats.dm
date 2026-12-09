@@ -8,6 +8,7 @@
 	sheet_type = /obj/item/stack/sheet/steel
 	value_per_unit = IRON_VALUE_PER_UNIT
 	wall_integrity = 250
+	door_integrity = 125
 	heat_resistance = 800
 	wall_name = "steel"
 	wall_icons = list(
