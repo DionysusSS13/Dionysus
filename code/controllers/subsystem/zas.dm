@@ -395,7 +395,7 @@ SUBSYSTEM_DEF(zas)
 	while(processing_zones.len)
 		var/zone/Z = processing_zones[processing_zones.len]
 		processing_zones.len--
-		for(var/turf/T as anything in Z.border_turfs_idx_nbr)
+		for(var/turf/T in Z.border_turfs_idx_nbr) // Don't as anything here, otherwise you get runtimes from null turfs at active map borders
 			T.atmos_expose(Z.air, Z.air.temperature)
 			if(MC_TICK_CHECK)
 				return
