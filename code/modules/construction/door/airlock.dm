@@ -13,8 +13,8 @@
 	can_atmos_pass = CANPASS_DENSITY
 	max_integrity = /datum/material/steel::door_integrity
 	processing_flags = NONE
-	blocks_door = TRUE
 	wires = /datum/wires/airlock
+	flags_2 = parent_type::flags_2 & BLOCKS_DOOR_2
 	var/cover_state = AIRLOCK_COVER_NONE
 	var/cover_open = FALSE
 	var/static/alist/material_to_icon = alist(

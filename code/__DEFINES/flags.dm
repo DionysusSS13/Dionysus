@@ -66,6 +66,8 @@ GLOBAL_LIST_INIT(bitflags, list(1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 204
 #define CONTAMINATED_2 (1<<0)
 ///Uses atom temperature. Opt-in.
 #define ATMOS_SENSITIVE_2 (1<<1)
+/// Blocks doors from being created or closing
+#define BLOCKS_DOOR_2 (1<<2)
 
 // Update flags for [/atom/proc/update_appearance]
 /// Update the atom's name

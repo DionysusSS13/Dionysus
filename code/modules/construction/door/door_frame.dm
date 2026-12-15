@@ -207,8 +207,6 @@
 	update_appearance(UPDATE_OVERLAYS)
 	return ATTACK_CHAIN_SUCCESS
 
-/atom/movable/var/blocks_door = FALSE
-
 /obj/structure/door_frame/proc/finalize_door_checks(mob/user, silent = FALSE)
 	if(!isturf(loc) || loc.density)
 		balloon_alert(user, "no room!")
@@ -218,7 +216,7 @@
 		if(am.density)
 			balloon_alert(user, "no room!")
 			return FALSE
-		if(am.blocks_door)
+		if(am.flags_2 & BLOCKS_DOOR_2)
 			balloon_alert(user, "can't build here!")
 			return FALSE
 
