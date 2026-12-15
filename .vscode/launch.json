@@ -13,7 +13,8 @@
 			"hotReload": true,
 			"linux": {
 				"byondPath": "${workspaceFolder}/tools/byond_install/byond"
-			}
+			},
+			"port": 1337
 		},
 		{
 			"type": "auxtools",

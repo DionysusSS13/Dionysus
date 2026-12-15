@@ -2878,6 +2878,7 @@
 #include "code\modules\construction\grille.dm"
 #include "code\modules\construction\wall_mounted.dm"
 #include "code\modules\construction\door\airlock.dm"
+#include "code\modules\construction\door\airlock_construction.dm"
 #include "code\modules\construction\door\airlock_wires.dm"
 #include "code\modules\construction\door\door_frame.dm"
 #include "code\modules\construction\wall\mappables.dm"

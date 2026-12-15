@@ -237,8 +237,133 @@
 	. = ..()
 	switch(construction_stage)
 		if(DOOR_CONSTRUCTION_STAGE_FRAME)
+			. += "It needs [/datum/material/steel::name] plating <i>welded</i> into place."
+			. += "It can be <i>welded</i> apart."
 		if(DOOR_CONSTRUCTION_STAGE_PLATED)
+			. += "It needs to be <i>bolted</i> into place."
+			. += "It's plating can be <i>welded</i> off."
 		if(DOOR_CONSTRUCTION_STAGE_SECURED)
+			. += "It needs wiring."
+			. += "It can be <i>unbolted</i> from \the [loc?.name || "contact your local admin at 1-800-HELP-PLS"]."
 		if(DOOR_CONSTRUCTION_STAGE_WIRED)
+			. += "It is missing \a [/obj/item/electronics/airlock::name]."
+			. += "\The [/obj/item/electronics/airlock::name] can be <i>pried</i> out."
 		if(DOOR_CONSTRUCTION_STAGE_BOARD_PLACED)
+			. += "\The [/obj/item/electronics/airlock::name] need to be <i>screwed</i> into place."
+			. += "The wiring can be <i>cut</i> out."
 		if(DOOR_CONSTRUCTION_STAGE_BOARD_SECURED)
+			. += "It is ready to <i>welded</i> together."
+			. += "\The [/obj/item/electronics/airlock::name] can be <i>unscrewed</i>."
+
+/datum/preference/toggle/admin_spawn_in_override
+	explanation = "Admin Character Override"
+	description = "Allows you to manually specify a name + title instead of using your current character."
+	category = PREFERENCE_CATEGORY_GAME_ADMIN
+	savefile_identifier = PREFERENCE_SAVEFILE_PLAYER
+	savefile_key = "admin_spawn_in_override"
+	default_value = FALSE
+
+/datum/preference/text/admin_spawn_in_debug_name
+	explanation = "Admin Character Name"
+	description = "The name you will spawn in as when using the \"Spawn In World (Debug Outfit)\" verb."
+	category = PREFERENCE_CATEGORY_GAME_ADMIN
+	savefile_identifier = PREFERENCE_SAVEFILE_PLAYER
+	savefile_key = "admin_spawn_in_debug_name"
+
+/datum/preference/text/admin_spawn_in_debug_name/is_accessible(datum/preferences/preferences)
+	. = ..()
+	if(!.)
+		return .
+	return preferences.read_preference(/datum/preference/toggle/admin_spawn_in_override)
+
+/datum/preference/text/admin_spawn_in_debug_title
+	explanation = "Admin Character Title"
+	description = "The title (and job) assigned to you on spawn in. If set, overrides the outfit job title."
+	category = PREFERENCE_CATEGORY_GAME_ADMIN
+	savefile_identifier = PREFERENCE_SAVEFILE_PLAYER
+	savefile_key = "admin_spawn_in_debug_title"
+
+/datum/preference/text/admin_spawn_in_debug_title/is_accessible(datum/preferences/preferences)
+	. = ..()
+	if(!.)
+		return .
+	return preferences.read_preference(/datum/preference/toggle/admin_spawn_in_override)
+
+/datum/preference/choiced/brief_outfit/admin_spawn_in_debug_outfit
+	explanation = "Admin Character Outfit"
+	description = "The outfit to equip on admin spawn in."
+	category = PREFERENCE_CATEGORY_GAME_ADMIN
+	savefile_identifier = PREFERENCE_SAVEFILE_PLAYER
+	savefile_key = "admin_spawn_in_debug_outfit"
+
+/datum/preference/choiced/brief_outfit/admin_spawn_in_debug_outfit/create_default_value()
+	return /datum/outfit/debug
+
+/datum/preference/choiced/brief_outfit/admin_spawn_in_debug_outfit/is_accessible(datum/preferences/preferences)
+	. = ..()
+	if(!.)
+		return .
+	return preferences.read_preference(/datum/preference/toggle/admin_spawn_in_override)
+
+/datum/outfit/proc/admin_spawn_in_debug_outfit_data()
+	return list("name" = name, "description" = type)
+
+/client/var/mob/admin_observer_mob //! This is tracked to not accidentally delete a mob that isnt your admin mob
+
+/client/proc/admin_observer_debug_outfit_cease()
+	set name = "Vanish From World (Debug Outfit)"
+	set desc = "Remove yourself from the world. Not configurable (yet)."
+	set category = "Admin.Game"
+	if(!admin_observer_mob)
+		return
+	if(admin_observer_mob != mob)
+		to_chat(src, span_warning("You are not in your admin mob!"))
+		return
+	admin_ghost()
+	QDEL_NULL(admin_observer_mob)
+
+/datum/job_title/admin_spawn_in
+/datum/job/admin_spawn_in/var/datum/job_title/admin_spawn_in/title
+/datum/job/admin_spawn_in/New(title_name)
+	..()
+	title = new
+	title.name = title_name
+/datum/job/admin_spawn_in/get_title(client/player, random)
+	return title
+
+/client/proc/admin_observer_debug_outfit()
+	set name = "Spawn In World (Debug Outfit)"
+	set desc = "If you can't guess you dont deserve to use this command."
+	set category = "Admin.Game"
+	if(!isobserver(mob))
+		tgui_alert(mob, "You must be an observer to use this command! (it overrides your active mob)", "Safety Halt", list("OK"))
+		return
+	admin_observer_mob = mob.change_mob_type(/mob/living/carbon/human)
+
+	var/datum/outfit/outfit
+	var/datum/job/job
+	var/name
+
+	if(prefs.read_preference(/datum/preference/toggle/admin_spawn_in_override))
+		outfit = new (prefs.read_preference(/datum/preference/choiced/brief_outfit/admin_spawn_in_debug_outfit))
+		name = prefs.read_preference(/datum/preference/text/admin_spawn_in_debug_name)
+		var/title_name = prefs.read_preference(/datum/preference/text/admin_spawn_in_debug_name)
+		if(title_name)
+			job = new /datum/job/admin_spawn_in(title_name)
+
+	// if we are overriding with an empty job title, pull a default value from their prefs
+	job ||= prefs.get_highest_priority_job() || /datum/job/captain
+	if(!outfit)
+		var/datum/job_title/j_title = prefs.get_chosen_job_title(pref_job.id)
+		outfit = j_title.outfits[SPECIES_HUMAN]
+	// same for override with an empty name
+	name ||= prefs.read_preference(/datum/preference/name/real_name)
+
+	ASSERT(outfit)
+	outfit.equip(admin_observer_mob, visualsOnly = FALSE)
+	admin_observer_mob.movement_type = PHASING
+	admin_observer_mob.resistance_flags = INDESTRUCTIBLE
+	var/datum/job/admin_spawn_in/asij = new
+	asij.custom_title = title
+	admin_observer_mob.mind.set_assigned_role(asij)
+	admin_observer_mob.set_real_name(name)
