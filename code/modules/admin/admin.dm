@@ -305,7 +305,8 @@
 	// if we are overriding with an empty job title, pull a default value from their prefs
 	job ||= prefs.get_highest_priority_job() || /datum/job/captain
 	if(!outfit)
-		var/datum/job_title/j_title = prefs.get_chosen_job_title(pref_job.id)
+		var/datum/job_title/j_title = prefs.get_chosen_job_title(job.id)
+		if(!j_title) j_title = prefs.get_chosen_job_title(JOB_PORT_AUTHORITY)
 		outfit = j_title.outfits[SPECIES_HUMAN]
 	// same for override with an empty name
 	name ||= prefs.read_preference(/datum/preference/name/real_name)
@@ -314,7 +315,5 @@
 	outfit.equip(admin_observer_mob, visualsOnly = FALSE)
 	admin_observer_mob.movement_type = PHASING
 	admin_observer_mob.resistance_flags = INDESTRUCTIBLE
-	var/datum/job/admin_spawn_in/asij = new
-	asij.custom_title = title
-	admin_observer_mob.mind.set_assigned_role(asij)
+	admin_observer_mob.mind.set_assigned_role(job)
 	admin_observer_mob.set_real_name(name)
