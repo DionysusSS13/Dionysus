@@ -8,6 +8,7 @@
 	sheet_type = /obj/item/stack/sheet/steel
 	value_per_unit = IRON_VALUE_PER_UNIT
 	wall_integrity = 250
+	door_integrity = 125
 	heat_resistance = 800
 	wall_name = "steel"
 	wall_icons = list(
@@ -17,6 +18,9 @@
 		'icons/construction/wall/iron/wall/wall_2.dmi',
 		'icons/construction/wall/iron/wall/wall_1.dmi',
 		'icons/construction/wall/iron/wall/wall_0.dmi',
+	)
+	door_icons = list(
+		'icons/obj/doors/airlocks/station/airlock.dmi',
 	)
 	wall_icons_trim_top = list(
 		'icons/construction/wall/iron/trim_top/trim_top_5.dmi',

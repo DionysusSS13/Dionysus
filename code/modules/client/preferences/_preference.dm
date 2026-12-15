@@ -702,7 +702,7 @@ GLOBAL_LIST_INIT(preference_entries_by_key, init_preference_entries_by_key())
 
 		if (data_proc)
 			var/list/result = call(instance, data_proc)()
-			data += result
+			data += result["name"]
 		else
 			data += instance:name
 
