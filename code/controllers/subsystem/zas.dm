@@ -396,7 +396,7 @@ SUBSYSTEM_DEF(zas)
 		var/zone/Z = processing_zones[processing_zones.len]
 		processing_zones.len--
 		for(var/turf/T as anything in Z.border_turfs_idx_nbr)
-			T.atmos_expose(Z.air, Z.air.temperature)
+			T?.atmos_expose(Z.air, Z.air.temperature) // T can be null cause of world borders potentially being next to active turfs
 			if(MC_TICK_CHECK)
 				return
 
